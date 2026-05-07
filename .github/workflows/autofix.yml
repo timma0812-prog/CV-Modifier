@@ -13,6 +13,7 @@ env:
 
 jobs:
   autofix:
+    if: github.repository == 'amruthpillai/reactive-resume'
     runs-on: ubuntu-latest
 
     steps:

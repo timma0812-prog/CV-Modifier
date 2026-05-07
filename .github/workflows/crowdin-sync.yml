@@ -10,6 +10,7 @@ concurrency:
 
 jobs:
   crowdin-sync:
+    if: github.repository == 'amruthpillai/reactive-resume'
     runs-on: ubuntu-latest
 
     permissions:
