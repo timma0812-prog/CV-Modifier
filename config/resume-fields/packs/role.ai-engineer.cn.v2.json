@@ -1,0 +1,88 @@
+{
+  "packId": "cn_role_ai_engineer_v2",
+  "version": "2.0.0",
+  "title": "AI工程师岗位字段包",
+  "appliesTo": ["ai_engineer"],
+  "fields": [
+    {
+      "key": "aiTools",
+      "bind": "cn.role.aiTools",
+      "label": "使用的AI工具",
+      "type": "multiselect",
+      "scope": "role",
+      "required": true,
+      "order": 10,
+      "options": [
+        { "label": "Cursor", "value": "cursor" },
+        { "label": "GitHub Copilot", "value": "copilot" },
+        { "label": "LangChain", "value": "langchain" },
+        { "label": "LlamaIndex", "value": "llamaindex" },
+        { "label": "Dify", "value": "dify" },
+        { "label": "Flowise", "value": "flowise" },
+        { "label": "向量数据库", "value": "vector_db" },
+        { "label": "其他", "value": "other" }
+      ]
+    },
+    {
+      "key": "modelStack",
+      "bind": "cn.role.modelStack",
+      "label": "使用模型",
+      "type": "multiselect",
+      "scope": "role",
+      "required": true,
+      "order": 20,
+      "options": [
+        { "label": "GPT", "value": "gpt" },
+        { "label": "Claude", "value": "claude" },
+        { "label": "Qwen", "value": "qwen" },
+        { "label": "DeepSeek", "value": "deepseek" },
+        { "label": "Llama", "value": "llama" },
+        { "label": "Gemini", "value": "gemini" }
+      ]
+    },
+    {
+      "key": "modelAccessMode",
+      "bind": "cn.role.modelAccessMode",
+      "label": "模型接入方式",
+      "type": "multiselect",
+      "scope": "role",
+      "required": false,
+      "order": 30,
+      "options": [
+        { "label": "公有云API", "value": "public_api" },
+        { "label": "私有化部署", "value": "private_deploy" },
+        { "label": "混合架构", "value": "hybrid" }
+      ]
+    },
+    {
+      "key": "ragExperience",
+      "bind": "cn.role.ragExperience",
+      "label": "RAG经验",
+      "type": "textarea",
+      "scope": "role",
+      "required": false,
+      "order": 40,
+      "placeholder": "描述召回、重排、评测和优化策略"
+    },
+    {
+      "key": "promptEngineering",
+      "bind": "cn.role.promptEngineering",
+      "label": "Prompt工程经验",
+      "type": "textarea",
+      "scope": "role",
+      "required": false,
+      "order": 50,
+      "placeholder": "例如：提示词框架、few-shot、约束注入、自动评测"
+    },
+    {
+      "key": "evalMethod",
+      "bind": "cn.role.evalMethod",
+      "label": "评测方式",
+      "type": "textarea",
+      "scope": "role",
+      "required": false,
+      "order": 60,
+      "placeholder": "例如：离线评测集、线上A/B、关键业务指标"
+    }
+  ]
+}

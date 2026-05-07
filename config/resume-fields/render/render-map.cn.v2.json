@@ -1,0 +1,149 @@
+{
+  "version": "2.0.0",
+  "target": "reactive-resume-v5",
+  "mappings": [
+    {
+      "from": "cn.base.photo",
+      "to": "picture.url",
+      "transform": "value"
+    },
+    {
+      "from": "cn.base.photo",
+      "to": "picture.hidden",
+      "transform": "if-empty-then-true-else-false"
+    },
+    {
+      "from": "cn.base.namePinyin",
+      "to": "basics.customFields[]",
+      "transform": {
+        "type": "basicCustomField",
+        "icon": "identification-card",
+        "text": "姓名拼音：{value}",
+        "link": ""
+      }
+    },
+    {
+      "from": "cn.base.gender",
+      "to": "basics.customFields[]",
+      "transform": {
+        "type": "basicCustomField",
+        "icon": "user",
+        "text": "性别：{value}",
+        "link": ""
+      }
+    },
+    {
+      "from": "cn.base.birthYearMonth",
+      "to": "basics.customFields[]",
+      "transform": {
+        "type": "basicCustomField",
+        "icon": "calendar",
+        "text": "出生年月：{value}",
+        "link": ""
+      }
+    },
+    {
+      "from": "cn.base.availableFrom",
+      "to": "basics.customFields[]",
+      "transform": {
+        "type": "basicCustomField",
+        "icon": "clock",
+        "text": "到岗时间：{value}",
+        "link": ""
+      }
+    },
+    {
+      "from": "cn.base.expectedSalary",
+      "to": "basics.customFields[]",
+      "transform": {
+        "type": "basicCustomField",
+        "icon": "wallet",
+        "text": "薪资期望：{min}-{max} {period}",
+        "link": "",
+        "skipWhenHidden": true
+      }
+    },
+    {
+      "from": "cn.base.jobTarget",
+      "to": "basics.customFields[]",
+      "transform": {
+        "type": "basicCustomField",
+        "icon": "target",
+        "text": "求职意向：{value}",
+        "link": ""
+      }
+    },
+    {
+      "from": "cn.base.githubUrl",
+      "to": "sections.profiles.items[]",
+      "transform": {
+        "type": "profileItem",
+        "icon": "github-logo",
+        "network": "GitHub",
+        "website": "{value}"
+      }
+    },
+    {
+      "from": "cn.base.blogUrl",
+      "to": "sections.profiles.items[]",
+      "transform": {
+        "type": "profileItem",
+        "icon": "globe",
+        "network": "Blog",
+        "website": "{value}"
+      }
+    },
+    {
+      "from": "cn.base.certificateLevel",
+      "to": "sections.certifications.items[]",
+      "transform": {
+        "type": "certFromTags",
+        "issuer": "Candidate Provided"
+      }
+    },
+    {
+      "from": "cn.base.englishLevel",
+      "to": "sections.languages.items[]",
+      "transform": {
+        "type": "languageLevel",
+        "language": "English",
+        "fluency": "{value}"
+      }
+    },
+    {
+      "from": "cn.role.aiTools",
+      "to": "sections.skills.items[]",
+      "transform": {
+        "type": "skillGroup",
+        "name": "AI Tools",
+        "keywords": "{value[]}"
+      }
+    },
+    {
+      "from": "cn.role.modelStack",
+      "to": "sections.skills.items[]",
+      "transform": {
+        "type": "skillGroup",
+        "name": "Model Stack",
+        "keywords": "{value[]}"
+      }
+    },
+    {
+      "from": "cn.project.*",
+      "to": "sections.projects.items[].description",
+      "transform": {
+        "type": "appendProjectMetricsAsHtmlList",
+        "onlyWhen": "cn.project.isAIProject == true",
+        "order": [
+          "projectAITools",
+          "monthlyTokenUsage",
+          "tokenInput",
+          "tokenOutput",
+          "monthlyCostCny",
+          "tokenCostOptimizationPercent",
+          "p95LatencyMs"
+        ]
+      }
+    }
+  ]
+}

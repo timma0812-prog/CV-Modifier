@@ -1,0 +1,87 @@
+{
+  "packId": "cn_project_ai_metrics_v2",
+  "version": "2.0.0",
+  "title": "AI项目指标字段包",
+  "appliesTo": ["ai_engineer"],
+  "fields": [
+    {
+      "key": "isAIProject",
+      "bind": "cn.project.isAIProject",
+      "label": "是否AI项目",
+      "type": "boolean",
+      "scope": "project",
+      "required": false,
+      "order": 10
+    },
+    {
+      "key": "projectAITools",
+      "bind": "cn.project.projectAITools",
+      "label": "项目使用AI工具",
+      "type": "tags",
+      "scope": "project",
+      "required": false,
+      "order": 20,
+      "visibleWhen": "cn.project.isAIProject == true"
+    },
+    {
+      "key": "tokenInput",
+      "bind": "cn.project.tokenInput",
+      "label": "输入Token总量",
+      "type": "number",
+      "scope": "project",
+      "required": false,
+      "order": 30,
+      "visibleWhen": "cn.project.isAIProject == true"
+    },
+    {
+      "key": "tokenOutput",
+      "bind": "cn.project.tokenOutput",
+      "label": "输出Token总量",
+      "type": "number",
+      "scope": "project",
+      "required": false,
+      "order": 40,
+      "visibleWhen": "cn.project.isAIProject == true"
+    },
+    {
+      "key": "monthlyTokenUsage",
+      "bind": "cn.project.monthlyTokenUsage",
+      "label": "月均Token使用量",
+      "type": "number",
+      "scope": "project",
+      "required": false,
+      "order": 50,
+      "visibleWhen": "cn.project.isAIProject == true"
+    },
+    {
+      "key": "monthlyCostCny",
+      "bind": "cn.project.monthlyCostCny",
+      "label": "月均Token成本(元)",
+      "type": "number",
+      "scope": "project",
+      "required": false,
+      "order": 60,
+      "visibleWhen": "cn.project.isAIProject == true"
+    },
+    {
+      "key": "tokenCostOptimizationPercent",
+      "bind": "cn.project.tokenCostOptimizationPercent",
+      "label": "Token成本优化率(%)",
+      "type": "number",
+      "scope": "project",
+      "required": false,
+      "order": 70,
+      "visibleWhen": "cn.project.isAIProject == true"
+    },
+    {
+      "key": "p95LatencyMs",
+      "bind": "cn.project.p95LatencyMs",
+      "label": "P95延迟(ms)",
+      "type": "number",
+      "scope": "project",
+      "required": false,
+      "order": 80,
+      "visibleWhen": "cn.project.isAIProject == true"
+    }
+  ]
+}

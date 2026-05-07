@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/resume-fields/field.schema.json",
+  "title": "Config Driven Resume Field Pack",
+  "type": "object",
+  "required": ["packId", "version", "title", "appliesTo", "fields"],
+  "properties": {
+    "packId": { "type": "string" },
+    "version": { "type": "string" },
+    "title": { "type": "string" },
+    "appliesTo": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "bind", "label", "type", "scope", "required", "order"],
+        "properties": {
+          "key": { "type": "string" },
+          "bind": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "textarea",
+              "number",
+              "boolean",
+              "select",
+              "multiselect",
+              "tags",
+              "url",
+              "image",
+              "month",
+              "date",
+              "currencyRange"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["profile", "role", "project"]
+          },
+          "required": { "type": "boolean" },
+          "order": { "type": "number" },
+          "placeholder": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "label": { "type": "string" },
+                "value": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "validators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["rule"],
+              "properties": {
+                "rule": { "type": "string" },
+                "value": {},
+                "message": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "visibleWhen": { "type": "string" },
+          "display": {
+            "type": "object",
+            "properties": {
+              "defaultVisibility": {
+                "type": "string",
+                "enum": ["visible", "hidden"]
+              },
+              "domestic": {
+                "type": "string",
+                "enum": ["visible", "hidden"]
+              },
+              "overseas": {
+                "type": "string",
+                "enum": ["visible", "hidden"]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

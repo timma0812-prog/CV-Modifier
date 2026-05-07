@@ -1,0 +1,188 @@
+{
+  "packId": "cn_base_v2",
+  "version": "2.0.0",
+  "title": "中国简历基础字段",
+  "appliesTo": ["*"],
+  "fields": [
+    {
+      "key": "targetRole",
+      "bind": "cn.base.targetRole",
+      "label": "目标岗位",
+      "type": "select",
+      "scope": "profile",
+      "required": true,
+      "order": 5,
+      "options": [
+        { "label": "AI工程师", "value": "ai_engineer" },
+        { "label": "后端工程师", "value": "backend_engineer" },
+        { "label": "前端工程师", "value": "frontend_engineer" },
+        { "label": "产品经理", "value": "product_manager" }
+      ]
+    },
+    {
+      "key": "namePinyin",
+      "bind": "cn.base.namePinyin",
+      "label": "姓名拼音",
+      "type": "text",
+      "scope": "profile",
+      "required": true,
+      "order": 10,
+      "placeholder": "ZHANG SAN",
+      "validators": [
+        {
+          "rule": "regex",
+          "value": "^[A-Za-z ]{2,60}$",
+          "message": "仅支持英文字母和空格"
+        }
+      ]
+    },
+    {
+      "key": "photo",
+      "bind": "cn.base.photo",
+      "label": "照片",
+      "type": "image",
+      "scope": "profile",
+      "required": false,
+      "order": 20,
+      "display": {
+        "defaultVisibility": "visible",
+        "domestic": "visible",
+        "overseas": "hidden"
+      },
+      "validators": [
+        { "rule": "maxSizeMB", "value": 2, "message": "图片不超过2MB" }
+      ]
+    },
+    {
+      "key": "gender",
+      "bind": "cn.base.gender",
+      "label": "性别",
+      "type": "select",
+      "scope": "profile",
+      "required": false,
+      "order": 30,
+      "display": {
+        "defaultVisibility": "visible",
+        "domestic": "visible",
+        "overseas": "hidden"
+      },
+      "options": [
+        { "label": "男", "value": "male" },
+        { "label": "女", "value": "female" },
+        { "label": "不透露", "value": "undisclosed" }
+      ]
+    },
+    {
+      "key": "birthYearMonth",
+      "bind": "cn.base.birthYearMonth",
+      "label": "出生年月",
+      "type": "month",
+      "scope": "profile",
+      "required": false,
+      "order": 40,
+      "display": {
+        "defaultVisibility": "visible",
+        "domestic": "visible",
+        "overseas": "hidden"
+      }
+    },
+    {
+      "key": "availableFrom",
+      "bind": "cn.base.availableFrom",
+      "label": "到岗时间",
+      "type": "select",
+      "scope": "profile",
+      "required": true,
+      "order": 50,
+      "options": [
+        { "label": "立即到岗", "value": "immediate" },
+        { "label": "两周内", "value": "2weeks" },
+        { "label": "一个月内", "value": "1month" },
+        { "label": "可指定日期", "value": "date" }
+      ]
+    },
+    {
+      "key": "expectedSalary",
+      "bind": "cn.base.expectedSalary",
+      "label": "薪资期望",
+      "type": "currencyRange",
+      "scope": "profile",
+      "required": false,
+      "order": 60,
+      "display": {
+        "defaultVisibility": "hidden",
+        "domestic": "hidden",
+        "overseas": "hidden"
+      },
+      "validators": [
+        {
+          "rule": "rangeOrder",
+          "value": "min<=max",
+          "message": "薪资范围应满足最小值不大于最大值"
+        }
+      ]
+    },
+    {
+      "key": "jobTarget",
+      "bind": "cn.base.jobTarget",
+      "label": "求职意向",
+      "type": "text",
+      "scope": "profile",
+      "required": true,
+      "order": 70,
+      "placeholder": "例如：AI应用工程师（上海）"
+    },
+    {
+      "key": "certificateLevel",
+      "bind": "cn.base.certificateLevel",
+      "label": "证书等级",
+      "type": "multiselect",
+      "scope": "profile",
+      "required": false,
+      "order": 80,
+      "options": [
+        { "label": "软考中级", "value": "soft_exam_mid" },
+        { "label": "软考高级", "value": "soft_exam_senior" },
+        { "label": "PMP", "value": "pmp" },
+        { "label": "其他", "value": "other" }
+      ]
+    },
+    {
+      "key": "englishLevel",
+      "bind": "cn.base.englishLevel",
+      "label": "英语等级",
+      "type": "select",
+      "scope": "profile",
+      "required": false,
+      "order": 90,
+      "options": [
+        { "label": "CET-4", "value": "cet4" },
+        { "label": "CET-6", "value": "cet6" },
+        { "label": "TEM-4", "value": "tem4" },
+        { "label": "TEM-8", "value": "tem8" },
+        { "label": "IELTS", "value": "ielts" },
+        { "label": "TOEFL", "value": "toefl" }
+      ]
+    },
+    {
+      "key": "githubUrl",
+      "bind": "cn.base.githubUrl",
+      "label": "GitHub",
+      "type": "url",
+      "scope": "profile",
+      "required": false,
+      "order": 100,
+      "placeholder": "https://github.com/yourname"
+    },
+    {
+      "key": "blogUrl",
+      "bind": "cn.base.blogUrl",
+      "label": "博客",
+      "type": "url",
+      "scope": "profile",
+      "required": false,
+      "order": 110,
+      "placeholder": "https://yourblog.com"
+    }
+  ]
+}

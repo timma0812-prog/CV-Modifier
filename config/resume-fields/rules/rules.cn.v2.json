@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "rules": [
+    {
+      "id": "load-packs-by-role",
+      "stage": "ui_init",
+      "when": "cn.base.targetRole is set",
+      "action": "load pack:base.cn.v2 + pack:role.{targetRole}.cn.v2 + pack:project.{targetRole}.cn.v2"
+    },
+    {
+      "id": "overseas-template-auto-hide",
+      "stage": "before_render",
+      "when": "metadata.page.locale != 'zh-CN' OR cn.template.audience == 'overseas'",
+      "action": "force hidden fields: cn.base.photo, cn.base.gender, cn.base.birthYearMonth"
+    },
+    {
+      "id": "salary-hidden-by-default",
+      "stage": "ui_init",
+      "when": "always",
+      "action": "set visibility cn.base.expectedSalary = hidden"
+    },
+    {
+      "id": "token-profile-block",
+      "stage": "before_save",
+      "when": "always",
+      "action": "reject keys: cn.base.tokenInput, cn.base.tokenOutput, cn.base.monthlyTokenUsage"
+    },
+    {
+      "id": "salary-range-validation",
+      "stage": "validate",
+      "when": "cn.base.expectedSalary exists",
+      "action": "assert cn.base.expectedSalary.min <= cn.base.expectedSalary.max",
+      "error": "薪资范围设置不合法"
+    },
+    {
+      "id": "ai-role-required-fields",
+      "stage": "validate",
+      "when": "cn.base.targetRole == 'ai_engineer'",
+      "action": "require cn.role.aiTools and cn.role.modelStack",
+      "error": "AI岗位必须填写AI工具与模型栈"
+    },
+    {
+      "id": "ai-project-token-required",
+      "stage": "validate",
+      "when": "cn.base.targetRole == 'ai_engineer' and cn.project.isAIProject == true",
+      "action": "require cn.project.monthlyTokenUsage",
+      "error": "AI项目至少需填写月均Token使用量"
+    }
+  ]
+}
